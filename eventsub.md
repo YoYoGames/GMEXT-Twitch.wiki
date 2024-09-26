@@ -267,7 +267,7 @@ eventsub_callback = function(_buffer)
 }
 ```
 
-This connection receives several types of message that should be handled correctly. See [Handling WebSocket Events](https://dev.twitch.tv/docs/eventsub/handling-websocket-events/)
+This connection receives several types of message that should be handled correctly. See [Handling WebSocket Events](https://dev.twitch.tv/docs/eventsub/handling-websocket-events/).
 See the demo project for a complete code example.
 
 > [!NOTE]

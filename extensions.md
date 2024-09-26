@@ -4,7 +4,7 @@
 
 > [!NOTE]
 >
->  these functions haven not been implemented yet.
+>  These functions haven not been implemented yet.
 
 ## Functions
 

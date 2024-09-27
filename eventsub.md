@@ -294,7 +294,7 @@ See the demo project for a complete code example.
 
 **Returns:**
 
-> N/A
+> [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm)
 
 <br>
 

@@ -65,10 +65,6 @@ You may look up users using their user ID, login name, or both but the sum total
 If you don't specify IDs or login names, the request returns information about the user in the access token if you specify a user access token.
 To include the user's verified email address in the response, you must use a user access token that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_USER_READ_EMAIL`.
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -467,10 +463,6 @@ This function gets the active extensions that the broadcaster has installed for 
 > [!NOTE]
 >
 >  To include extensions that you have under development, you must specify a user access token that includes the `TWITCH_SCOPE_USER_READ_BROADCAST` or `TWITCH_SCOPE_USER_EDIT_BROADCAST` scope.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 

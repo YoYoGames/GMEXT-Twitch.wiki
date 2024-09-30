@@ -23,10 +23,6 @@ This function gets the games or categories that match the specified query.
 
 To match, the category's name must contain all parts of the query string. For example, if the query string is 42, the response includes any category name that contains 42 in the title. If the query string is a phrase like *love computer*, the response includes any category name that contains the words love and computer anywhere in the name. The comparison is case insensitive.
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -94,10 +90,6 @@ The fields that the API uses for comparison depends on the value that the `live_
 To match, the beginning of the broadcaster's name or category must match the query string. The comparison is case insensitive. If the query string is `"angel_of_death"`, it matches all names that begin with `"angel_of_death"`. However, if the query string is a phrase like `"angel of death"`, it matches to names starting with `"angelofdeath"` or names starting with `"angel_of_death"`.
 
 By default, the results include both live and offline channels. To get only live channels set the `live_only` parameter to `true`.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 

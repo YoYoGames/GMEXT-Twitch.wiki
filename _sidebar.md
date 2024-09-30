@@ -32,7 +32,6 @@
  * [Search](search)
  * [Streams](streams)
  * [Subscriptions](subscriptions)
- * ${module.tags}
  * [Teams](teams)
  * [Users](users)
  * [Videos](videos)

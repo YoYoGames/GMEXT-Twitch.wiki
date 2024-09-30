@@ -325,6 +325,10 @@ This function performs authentication using the refresh token saved from a previ
 
 It returns the request ID if a cached token is available or -1 otherwise.
 
+> [!NOTE]
+>
+>  This function can only be used if the user authenticated before using [twitch_auth](auth#twitch_auth).
+
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>

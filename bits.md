@@ -21,10 +21,6 @@ These are the functions of this module:
 
 This function gets a list of Cheermotes that users can use to cheer Bits in any Bits-enabled channel's chat room. Cheermotes are animated emotes that viewers can assign Bits to.
 
-> [!NOTE]
->
->  This requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -94,10 +90,6 @@ This method is triggered on failure.
 **Twitch Endpoint:** [Get Extension Transactions](https://dev.twitch.tv/docs/api/reference/#get-extension-transactions)
 
 This function gets an extension's list of transactions. A transaction records the exchange of a currency (for example, Bits) for a digital product.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 

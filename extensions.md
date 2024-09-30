@@ -2,14 +2,11 @@
 
 # **Extensions**
 
-> [!NOTE]
->
->  These functions haven not been implemented yet.
-
 ## Functions
 
 These are the functions of this module:
 
+* [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token)
 * [twitch_extensions_get_extension_configuration_segment](extensions#twitch_extensions_get_extension_configuration_segment)
 * [twitch_extensions_set_extension_configuration_segment](extensions#twitch_extensions_set_extension_configuration_segment)
 * [twitch_extensions_set_extension_required_configuration](extensions#twitch_extensions_set_extension_required_configuration)
@@ -29,6 +26,41 @@ These are the functions of this module:
 
 <p align="right"><a href="#top">Back To Top</a></p>
 
+# twitch_extensions_create_jwt_token
+
+This function creates a JSON Web Token (JWT) to be used with the `twitch_extensions_*` functions that require it.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> twitch_extensions_create_jwt_token(secret, payload=undefined)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|secret|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The base64 encoded Twitch secret|
+|payload|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The payload|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
 # twitch_extensions_get_extension_configuration_segment
 
 **Twitch Endpoint:** [Get Extension Configuration Segment](https://dev.twitch.tv/docs/api/reference/#get-extension-configuration-segment)
@@ -37,10 +69,6 @@ This function gets the specified configuration segment from the specified extens
 
 **Rate Limits:** You may retrieve each segment a maximum of 20 times per minute.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -48,11 +76,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_get_extension_configuration_segment(extension_id, segment, optionals, callback_success, callback_failed)
+> twitch_extensions_get_extension_configuration_segment(jwt_token, extension_id, segment, optionals, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension that contains the configuration segment you want to get.|
 |segment|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The type of configuration segment to get. Possible case-sensitive values are: `"broadcaster"`, `"developer"`, `"global"`. You may specify one or more segments. To specify multiple segments, include the segment parameter for each segment to get. For example, `segment=broadcaster&amp;segment=developer`. Ignores duplicate segments.|
 |optionals|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|The optional parameters to be passed into the function:<br><br>- `broadcaster_id` : [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) : The ID of the broadcaster that installed the extension. This parameter is required if you set the `segment` parameter to broadcaster or developer. Do not specify this parameter if you set `segment` to `"global"`.|
@@ -107,10 +136,6 @@ This function updates a configuration segment. The segment is limited to 5 KB. E
 
 **Rate Limits:** You may update the configuration a maximum of 20 times per minute.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -118,11 +143,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_set_extension_configuration_segment(extension_id, segment, optionals, callback_success, callback_failed)
+> twitch_extensions_set_extension_configuration_segment(jwt_token, extension_id, segment, optionals, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|${type.string }|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension to update.|
 |segment|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The configuration segment to update. Possible case-sensitive values are: `"broadcaster"`, `"developer"`, `"global"`|
 |optionals|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|The optional parameters to be passed into the function:<br><br>- `broadcaster_id` : [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) : The ID of the broadcaster that installed the extension. Include this field only if the `segment` is set to `"developer"` or `"broadcaster"`.<br>- `content` : [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) : The contents of the segment. This string may be a plain-text string or a string-encoded JSON object.<br>- `version` : [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) : The version number that identifies this definition of the segment's data. If not specified, the latest definition is updated.|
@@ -167,10 +193,6 @@ This method is triggered on failure.
 
 This function updates the extension's required_configuration string. Use this endpoint if your extension requires the broadcaster to configure the extension before activating it (to require configuration, you must select **Custom/My Own Service** in Extension [Capabilities](https://dev.twitch.tv/docs/extensions/life-cycle/#capabilities)). For more information, see [Required Configurations](https://dev.twitch.tv/docs/extensions/building#required-configurations) and [Setting Required Configuration](https://dev.twitch.tv/docs/extensions/building#setting-required-configuration-with-the-configuration-service-optional).
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an EBS. For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). Set the `role` field to `"external"` and the `"user_id"` field to the ID of the user that owns the extension.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -178,11 +200,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_set_extension_required_configuration(broadcaster_id, extension_id, extension_version, required_configuration, callback_success, callback_failed)
+> twitch_extensions_set_extension_required_configuration(jwt_token, broadcaster_id, extension_id, extension_version, required_configuration, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). Set the `role` field to `"external"` and the `"user_id"` field to the ID of the user that owns the extension.|
 |broadcaster_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the broadcaster that installed the extension on their channel.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension to update.|
 |extension_version|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The version of the extension to update.|
@@ -230,14 +253,6 @@ This function sends a message to one or more viewers. You can send messages to a
 
 **Rate Limits:** You may send a maximum of 100 messages per minute per combination of extension client ID and broadcaster ID.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)) along with the `channel_id` and `pubsub_perms` fields. The `role` field must be set to `"external"`.
-
-To send the message to a specific channel, set the `channel_id` field in the JWT to the channel's ID and set the `pubsub_perms.send` array to `"broadcast"`.
-
-To send the message to all channels on which your extension is active, set the `channel_id` field to `"all"` and set the `"pubsub_perms.send"` array to `"global"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -245,11 +260,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_send_extension_pubsub_message(target, broadcaster_id, message, optionals, callback_success, callback_failed)
+> twitch_extensions_send_extension_pubsub_message(jwt_token, target, broadcaster_id, message, optionals, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)) along with the `channel_id` and `pubsub_perms` fields. The `role` field must be set to `"external"`.<br><br>To send the message to a specific channel, set the `channel_id` field in the JWT to the channel's ID and set the `pubsub_perms.send` array to `"broadcast"`.<br><br>To send the message to all channels on which your extension is active, set the `channel_id` field to `"all"` and set the `"pubsub_perms.send"` array to `"global"`.|
 |target|[Array](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Arrays.htm) of [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The target of the message. Possible values are: `"broadcast"`, `"global"`, `"whisper<user-id>"`. If `is_global_broadcast` is `true`, you must set this field to `"global"`. The `"broadcast"` and `"global"` values are mutually exclusive; specify only one of them.|
 |broadcaster_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the broadcaster to send the message to. Don't include this field if `is_global_broadcast` is set to `true`.|
 |message|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The message to send. The message can be a plain-text string or a string-encoded JSON object. The message is limited to a maximum of 5 KB.|
@@ -296,10 +312,6 @@ This method is triggered on failure.
 This function gets a list of broadcasters that are streaming live and have installed or activated the extension.
 
 It may take a few minutes for the list to include or remove broadcasters that have recently gone live or stopped broadcasting.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -366,10 +378,6 @@ This method is triggered on failure.
 
 This function gets an extension's list of shared secrets.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -377,11 +385,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_get_extension_secrets(extension_id, callback_success, callback_failed)
+> twitch_extensions_get_extension_secrets(jwt_token, extension_id, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension whose shared secrets you want to get.|
 |callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Triggered if the request succeeded|
 |callback_failed|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Triggered if the request failed|
@@ -433,10 +442,6 @@ This method is triggered on failure.
 
 This function creates a shared secret used to sign and verify JWT tokens. Creating a new secret removes the current secrets from service. Use this function only when you are ready to use the new secret it returns.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -444,11 +449,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_create_extension_secret(extension_id, optionals, callback_success, callback_failed)
+> twitch_extensions_create_extension_secret(jwt_token, extension_id, optionals, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role`, `user_id`, and `exp` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension to apply the shared secret to.|
 |optionals|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|The optional parameters to be passed into the function:<br><br>- `delay` : [Real](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Data_Types.htm) : The amount of time, in seconds, to delay activating the secret. The delay should provide enough time for instances of the extension to gracefully switch over to the new secret. The minimum delay is 300 seconds (5 minutes). The default is 300 seconds.|
 |callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Triggered if the request succeeded|
@@ -503,10 +509,6 @@ This function sends a message to the specified broadcaster's chat room. The exte
 
 **Rate Limits:** You may send a maximum of 12 messages per minute per channel.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role` and `user_id` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -514,11 +516,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_send_extension_chat_message(broadcaster_id, text, extension_id, extension_version, callback_success, callback_failed)
+> twitch_extensions_send_extension_chat_message(jwt_token, broadcaster_id, text, extension_id, extension_version, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role` and `user_id` fields (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)). The `role` field must be set to `"external"`.|
 |broadcaster_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the broadcaster that has activated the extension.|
 |text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The message. The message may contain a maximum of 280 characters.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension that's sending the chat message.|
@@ -564,10 +567,6 @@ This method is triggered on failure.
 
 This function gets information about an extension.
 
-> [!NOTE]
->
->  Requires a signed JSON Web Token (JWT) created by an Extension Backend Service (EBS). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role` field (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)), and The `role` field must be set to `"external"`.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -575,11 +574,12 @@ This function operates asynchronously, which means that it does not immediately 
 **Syntax:**
 
 > ```gml
-> twitch_extensions_get_extensions(extension_id, optionals, callback_success, callback_failed)
+> twitch_extensions_get_extensions(jwt_token, extension_id, optionals, callback_success, callback_failed)
 > ```
 
 |Argument|Type|Description|
 |----|----|----|
+|jwt_token|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|A signed JSON Web Token (JWT) created by [twitch_extensions_create_jwt_token](extensions#twitch_extensions_create_jwt_token). For signing requirements, see [Signing the JWT](https://dev.twitch.tv/docs/extensions/building/#signing-the-jwt). The signed JWT must include the `role` field (see [JWT Schema](https://dev.twitch.tv/docs/extensions/reference/#jwt-schema)), and The `role` field must be set to `"external"`.|
 |extension_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the extension to get.|
 |optionals|[Struct](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Structs.htm)|The optional parameters to be passed into the function:<br><br>- `extension_version` : [String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm) : The version of the extension to get. If not specified, it returns the latest, released version. If you don't have a released version, you must specify a version; otherwise, the list is empty.|
 |callback_success|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|Triggered if the request succeeded|
@@ -669,10 +669,6 @@ This method is triggered on failure.
 **Twitch Endpoint:** [Get Released Extensions](https://dev.twitch.tv/docs/api/reference/#get-released-extensions)
 
 This function gets information about a released extension. Returns the extension if its `state` is `"Released"`.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -776,10 +772,6 @@ This method is triggered on failure.
 
 This function gets the list of Bits products that belongs to the extension. The client ID in the app access token identifies the extension.
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The client ID in the app access token must be the extension's client ID.
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -845,10 +837,6 @@ This method is triggered on failure.
 **Twitch Endpoint:** [Update Extension Bits Product](https://dev.twitch.tv/docs/api/reference/#update-extension-bits-product)
 
 This function adds or updates a Bits product that the extension created. If the SKU doesn't exist, the product is added. You may update all fields except the `sku` field.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens). The client ID in the app access token must match the extension's client ID.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 

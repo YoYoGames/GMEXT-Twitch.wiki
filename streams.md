@@ -87,10 +87,6 @@ This method is triggered on failure.
 
 This function gets a list of all streams. The list is in descending order by the number of viewers watching the stream. Because viewers come and go during a stream, it's possible to find duplicate or missing streams in the list as you page through the results.
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -247,6 +243,11 @@ This method is triggered on failure.
 This function adds a marker to a live stream. A marker is an arbitrary point in a live stream that the broadcaster or editor wants to mark, so they can return to that spot later to create video highlights (see Video Producer, Highlights in the Twitch UX).
 
 You may not add markers:
+
+* If the stream is not live
+* If the stream has not enabled video on demand (VOD)
+* If the stream is a premiere (a live, first-viewing event that combines uploaded videos with live chat)
+* If the stream is a rerun of a past broadcast, including past premieres.
 
 > [!NOTE]
 >

@@ -14,6 +14,10 @@ These are the functions of this module:
 * [twitch_chat_get_global_chat_badges](chat#twitch_chat_get_global_chat_badges)
 * [twitch_chat_get_chat_settings](chat#twitch_chat_get_chat_settings)
 * [twitch_chat_get_user_emotes](chat#twitch_chat_get_user_emotes)
+* [twitch_chat_live_connect](chat#twitch_chat_live_connect)
+* [twitch_chat_live_send](chat#twitch_chat_live_send)
+* [twitch_chat_live_send_raw](chat#twitch_chat_live_send_raw)
+* [twitch_chat_live_disconnect](chat#twitch_chat_live_disconnect)
 * [twitch_chat_update_chat_settings](chat#twitch_chat_update_chat_settings)
 * [twitch_chat_send_chat_announcement](chat#twitch_chat_send_chat_announcement)
 * [twitch_chat_send_a_shoutout](chat#twitch_chat_send_a_shoutout)
@@ -115,10 +119,6 @@ For information about the custom emotes, see [subscriber emotes](https://help.tw
 >
 >  With the exception of custom follower emotes, users may use custom emotes in any Twitch chat.
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -192,10 +192,6 @@ This function gets the list of [global emotes](https://www.twitch.tv/creatorcamp
 
 [Learn More](https://dev.twitch.tv/docs/irc/emotes)
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -266,10 +262,6 @@ This function gets emotes for one or more specified emote sets.
 An emote set groups emotes that have a similar context. For example, Twitch places all the subscriber emotes that a broadcaster uploads for their channel in the same emote set.
 
 [Learn More](https://dev.twitch.tv/docs/irc/emotes)
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -342,10 +334,6 @@ This method is triggered on failure.
 
 This function gets the broadcaster's list of custom chat badges. The list is empty if the broadcaster hasn't created custom chat badges. For information about custom badges, see [subscriber badges](https://help.twitch.tv/s/article/subscriber-badge-guide) and [Bits badges](https://help.twitch.tv/s/article/custom-bit-badges-guide).
 
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
-
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
 <br>
@@ -413,10 +401,6 @@ This method is triggered on failure.
 **Twitch Endpoint:** [Get Global Chat Badges](https://dev.twitch.tv/docs/api/reference/#get-global-chat-badges)
 
 This function gets Twitch's list of chat badges, which users may use in any channel's chat room. For information about chat badges, see [Twitch Chat Badges Guide](https://help.twitch.tv/s/article/twitch-chat-badges-guide).
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -486,10 +470,6 @@ This method is triggered on failure.
 This function gets the broadcaster's chat settings.
 
 For an overview of chat settings, see [Chat Commands for Broadcasters and Moderators](https://help.twitch.tv/s/article/chat-commands#AllMods) and [Moderator Preferences](https://help.twitch.tv/s/article/setting-up-moderation-for-your-twitch-channel#modpreferences).
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -561,8 +541,9 @@ This method is triggered on failure.
 
 This function retrieves emotes available to the user across all channels.
 
-* Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_USER_READ_EMOTES`.
-* Parameter `user_id` must match the `user_id` in the user access token.
+> [!NOTE]
+>
+>  Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_USER_READ_EMOTES`.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -619,6 +600,160 @@ These members are returned in the success callback:
 > [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm)
 
 This method is triggered on failure.
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# twitch_chat_live_connect
+
+**Twitch Endpoint:** N / A
+
+This function creates a connection to be used with the Chat functions.
+
+The function takes a callback function with a single parameter: the [Buffer](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Buffers/Buffers.htm) that holds the received data.
+
+See the Twitch documentation on [IRC Concepts](https://dev.twitch.tv/docs/chat/irc/) for information on how to parse IRC messages.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> twitch_chat_live_connect(channel_id, nickname, callback)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|channel_id|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The ID of the channel to connect to|
+|nickname|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The nickname to use|
+|callback|[Function](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Script_Functions.htm)|The callback function that receives the data|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# twitch_chat_live_disconnect
+
+**Twitch Endpoint:** N / A
+
+This function disconnects from the connection set up earlier using [twitch_chat_live_connect](chat#twitch_chat_live_connect).
+
+> [!NOTE]
+>
+>  This function frees the underlying web socket and must be called when you're finished using the connection to prevent a memory leak.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> twitch_chat_live_disconnect()
+> ```
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# twitch_chat_live_send
+
+**Twitch Endpoint:** N / A
+
+This function sends a chat message to a channel's chat room.
+
+See the Twitch documentation on [Sending Messages](https://dev.twitch.tv/docs/chat/irc/#sending-messages) for information on the possibilities.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> twitch_chat_live_send(text)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The message to send|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
+
+<br>
+
+<br>
+
+---
+
+<p align="right"><a href="#top">Back To Top</a></p>
+
+# twitch_chat_live_send_raw
+
+**Twitch Endpoint:** N / A
+
+This function sends a raw live chat message.
+
+See the Twitch documentation on [IRC Concepts](https://dev.twitch.tv/docs/chat/irc/) for information on IRC messages.
+
+<br>
+
+**Syntax:**
+
+> ```gml
+> twitch_chat_live_send_raw(text)
+> ```
+
+|Argument|Type|Description|
+|----|----|----|
+|text|[String](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Reference/Strings/Strings.htm)|The raw message to send|
+
+<br>
+
+ <br>
+
+<br>
+
+**Returns:**
+
+> N/A
 
 <br>
 
@@ -920,10 +1055,6 @@ This method is triggered on failure.
 **Twitch Endpoint:** [Get User Chat Color](https://dev.twitch.tv/docs/api/reference/#get-user-chat-color)
 
 This function gets the color used for the user's name in chat.
-
-> [!NOTE]
->
->  Requires an [app access token](https://dev.twitch.tv/docs/authentication#app-access-tokens) or [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 

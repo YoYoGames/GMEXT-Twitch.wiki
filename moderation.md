@@ -569,8 +569,9 @@ This method is triggered on failure.
 
 This function gets a list of unban requests for a broadcaster's channel.
 
-* Requires a user access token that includes the `TWITCH_SCOPE_MODERATOR_READ_UNBAN_REQUESTS` or `TWITCH_SCOPE_MODERATOR_MANAGE_UNBAN_REQUESTS` scope.
-* Parameter `moderator_id` must match the `user_id` in the [User-Access token](https://dev.twitch.tv/docs/authentication#user-access-tokens)
+> [!NOTE]
+>
+>  Requires a user access token that includes the `TWITCH_SCOPE_MODERATOR_READ_UNBAN_REQUESTS` or `TWITCH_SCOPE_MODERATOR_MANAGE_UNBAN_REQUESTS` scope.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -650,8 +651,9 @@ This method is triggered on failure.
 
 This function resolves an unban request by approving or denying it.
 
-* Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_MODERATOR_MANAGE_UNBAN_REQUESTS`.
-* Parameter `moderator_id` must match the `user_id` in the [User-Access token](https://dev.twitch.tv/docs/authentication#user-access-tokens).
+> [!NOTE]
+>
+>  Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_MODERATOR_MANAGE_UNBAN_REQUESTS`.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -994,8 +996,9 @@ This method is triggered on failure.
 
 This function gets a list of channels that the specified user has moderator privileges in.
 
-* Parameter `user_id` must match the user ID in the [User-Access Token](https://dev.twitch.tv/docs/authentication#user-access-tokens)
-* Requires [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_USER_READ_MODERATED_CHANNELS`
+> [!NOTE]
+>
+>  Requires [TWITCH_SCOPE](auth#twitch_scope) `TWITCH_SCOPE_USER_READ_MODERATED_CHANNELS`.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -1063,7 +1066,7 @@ This function gets all users allowed to moderate the broadcaster's chat room.
 
 > [!NOTE]
 >
->  Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_MODERATION_READ`. If your app also adds and removes moderators, you can use the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_CHANNEL_MANAGE_MODERATORS`.instead.
+>  Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_MODERATION_READ`. If your app also adds and removes moderators, you can use the [TWITCH_SCOPE](auth#twitch_scope) `TWITCH_SCOPE_CHANNEL_MANAGE_MODERATORS`instead.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -1253,7 +1256,7 @@ This function gets a list of the broadcaster's VIPs.
 
 > [!NOTE]
 >
->  Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_CHANNEL_READ_VIPS`. If your app also adds and removes VIP status, you can use the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_CHANNEL_MANAGE_VIPS`.instead.
+>  Requires a [user access token](https://dev.twitch.tv/docs/authentication#user-access-tokens) that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_CHANNEL_READ_VIPS`. If your app also adds and removes VIP status, you can use the [TWITCH_SCOPE](auth#twitch_scope) `TWITCH_SCOPE_CHANNEL_MANAGE_VIPS` instead.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 
@@ -1586,7 +1589,7 @@ This function warns a user in the specified broadcaster's chat room, preventing 
 
 > [!NOTE]
 >
->  Requires a user access token that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_MODERATOR_MANAGE_WARNINGS`. Parameter `moderator_id` must match the `user_id` in the [user access token](https://dev.twitch.tv/docs/authentication/#user-access-tokens).
+>  Requires a user access token that includes the [TWITCH_SCOPE](auth#twitch_scope): `TWITCH_SCOPE_MODERATOR_MANAGE_WARNINGS`.
 
 This function operates asynchronously, which means that it does not immediately return the requested result. Instead, upon completion of the task, it will trigger the [Success Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm), or [Failure Callback](https://manual.gamemaker.io/monthly/en/GameMaker_Language/GML_Overview/Method_Variables.htm).
 

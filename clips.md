@@ -17,7 +17,7 @@ These are the functions of this module:
 
 # twitch_clips_create_clip
 
-**Twitch Endpoint:** [func_name](https://dev.twitch.tv/docs/api/reference/#create-clip)
+**Twitch Endpoint:** [Create Clip](https://dev.twitch.tv/docs/api/reference/#create-clip)
 
 This function creates a clip from the broadcaster's stream.
 
@@ -87,7 +87,7 @@ This method is triggered on failure.
 
 # twitch_clips_get_clips
 
-**Twitch Endpoint:** [func_name](https://dev.twitch.tv/docs/api/reference/#get-clips)
+**Twitch Endpoint:** [Get Clips](https://dev.twitch.tv/docs/api/reference/#get-clips)
 
 This function gets one or more video clips that were captured from streams. For information about clips, see [How to use clips](https://help.twitch.tv/s/article/how-to-use-clips).
 
